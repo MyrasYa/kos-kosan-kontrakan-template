@@ -69,14 +69,6 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/design-system"
-                  className="text-xs text-neutral-400 transition-colors hover:text-neutral-200"
-                >
-                  Design System (Internal)
-                </Link>
-              </li>
             </ul>
           </div>
 

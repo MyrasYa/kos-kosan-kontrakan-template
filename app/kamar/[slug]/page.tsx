@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  LuCheck,
   LuUser,
   LuBath,
   LuMaximize2,
@@ -11,8 +10,11 @@ import {
   LuShieldAlert,
 } from "react-icons/lu";
 import { FaWhatsapp } from "react-icons/fa6";
+import { IoCheckmarkOutline } from "react-icons/io5";
+import { AiOutlineClose } from "react-icons/ai";
 import { rooms, getRoomBySlug } from "@/content/kamar";
 import { createRoomSurveyWhatsAppLink } from "@/lib/links";
+import { getFacilityIcon } from "@/lib/facilities";
 import { Badge } from "@/components/ui/badge";
 import { RoomCard } from "@/components/ui/room-card";
 import { Container } from "@/components/ui/container";
@@ -92,7 +94,11 @@ export default async function RoomDetailPage({
                 {room.kategori === "kos" ? "Kamar Kos" : "Rumah Kontrakan"}
               </span>
               <Badge variant={isAvailable ? "success" : "destructive"}>
-                <span className="size-1.5 rounded-full bg-white" />
+                {isAvailable ? (
+                  <IoCheckmarkOutline className="size-3.5" />
+                ) : (
+                  <AiOutlineClose className="size-3" />
+                )}
                 <span>{room.statusLabel}</span>
               </Badge>
             </div>
@@ -215,7 +221,9 @@ export default async function RoomDetailPage({
                     key={fasil}
                     className="flex items-center gap-2.5 rounded-md border border-border bg-background p-3 text-sm text-foreground"
                   >
-                    <LuCheck className="size-4 shrink-0 text-primary" />
+                    {getFacilityIcon(fasil, {
+                      className: "size-4 shrink-0 text-primary",
+                    })}
                     <span>{fasil}</span>
                   </li>
                 ))}
@@ -248,7 +256,11 @@ export default async function RoomDetailPage({
                 </span>
                 <div className="mt-1 flex items-center gap-2">
                   <Badge variant={isAvailable ? "success" : "destructive"}>
-                    <span className="size-1.5 rounded-full bg-white" />
+                    {isAvailable ? (
+                      <IoCheckmarkOutline className="size-3.5" />
+                    ) : (
+                      <AiOutlineClose className="size-3" />
+                    )}
                     <span>{room.statusLabel}</span>
                   </Badge>
                   {isAvailable ? (
@@ -287,7 +299,7 @@ export default async function RoomDetailPage({
                   })}
                 >
                   <FaWhatsapp className="size-5" />
-                  <span>Jadwalkan Survey via WA</span>
+                  <span>Jadwalkan Survey</span>
                 </a>
 
                 <Link

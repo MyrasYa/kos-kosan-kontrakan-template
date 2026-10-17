@@ -390,5 +390,37 @@ export const designSystem = {
       usage: "Easing default proyek untuk semua gerakan.",
     },
     demoHint: "Arahkan kursor ke kotak untuk melihat easing.",
+    animations: [
+      {
+        name: "animate-fade-up",
+        usage: "Slide up lembut 18px & fade-in untuk teks judul dan section.",
+      },
+      {
+        name: "animate-scale-in",
+        usage: "Penskalaan halus 0.96 ke 1.0 untuk foto utama hero.",
+      },
+      {
+        name: "animate-float",
+        usage: "Gerakan mengambang halus 4s untuk decorative floating badges.",
+      },
+      {
+        name: "animate-marquee-y",
+        usage: "Infinite vertical scroll untuk galeri review testimoni.",
+      },
+      {
+        name: "animate-page-enter",
+        usage:
+          "Transisi fade-in 350ms otomatis setiap kali pengguna membuka atau berpindah halaman.",
+      },
+      {
+        name: "animate-from-left",
+        usage: "Slide-in halus dari kiri (-24px ke 0) untuk elemen kolom kiri.",
+      },
+      {
+        name: "animate-from-right",
+        usage:
+          "Slide-in halus dari kanan (24px ke 0) untuk elemen kolom kanan.",
+      },
+    ],
   },
 };

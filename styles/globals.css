@@ -14,6 +14,186 @@
   }
 }
 
+@keyframes marquee-y {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-marquee-y {
+  animation: marquee-y 28s linear infinite;
+}
+
+.animate-marquee-y-slow {
+  animation: marquee-y 36s linear infinite;
+}
+
+.animate-marquee-y-reverse {
+  animation: marquee-y 32s linear infinite reverse;
+}
+
+/* Entrance & Interactive Motion */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 500ms var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1))
+    both;
+}
+
+.animate-fade-in {
+  animation: fade-in 450ms var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1))
+    both;
+}
+
+.animate-scale-in {
+  animation: scale-in 550ms var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1))
+    both;
+}
+
+.animate-float {
+  animation: float-gentle 4s ease-in-out infinite;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 350ms var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1))
+    both;
+}
+
+@keyframes fade-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-from-left {
+  animation: fade-in-left 550ms
+    var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.animate-from-right {
+  animation: fade-in-right 550ms
+    var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+/* Auto-stagger entrance untuk semua section di seluruh halaman */
+.animate-page-enter section {
+  animation: fade-up 550ms var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1))
+    both;
+}
+
+.animate-page-enter section:nth-of-type(1) {
+  animation-delay: 50ms;
+}
+
+.animate-page-enter section:nth-of-type(2) {
+  animation-delay: 120ms;
+}
+
+.animate-page-enter section:nth-of-type(3) {
+  animation-delay: 180ms;
+}
+
+.animate-page-enter section:nth-of-type(4) {
+  animation-delay: 240ms;
+}
+
+.animate-page-enter section:nth-of-type(n + 5) {
+  animation-delay: 300ms;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-150 {
+  animation-delay: 150ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

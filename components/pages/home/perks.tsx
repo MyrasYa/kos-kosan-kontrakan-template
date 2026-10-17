@@ -20,9 +20,9 @@ export function Perks() {
             return (
               <div
                 key={perk.title}
-                className="flex items-start gap-3.5 rounded-lg border border-border/80 bg-background/80 p-4 transition-colors hover:border-primary/40"
+                className="group flex items-start gap-3.5 rounded-lg border border-border/80 bg-background/80 p-4 transition-all duration-300 ease-smooth hover:-translate-y-1 hover:border-primary/40 hover:shadow-sm"
               >
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-surface-sage text-primary">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-surface-sage text-primary transition-transform duration-300 ease-smooth group-hover:scale-110">
                   <IconComponent className="size-5" />
                 </div>
                 <div>

@@ -63,7 +63,7 @@ export function RoomFilterList({ initialRooms }: RoomFilterListProps) {
             <button
               type="button"
               onClick={() => setSelectedCategory("semua")}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                 selectedCategory === "semua"
                   ? "bg-primary text-primary-foreground shadow-2xs"
                   : "border border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -74,7 +74,7 @@ export function RoomFilterList({ initialRooms }: RoomFilterListProps) {
             <button
               type="button"
               onClick={() => setSelectedCategory("kos")}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                 selectedCategory === "kos"
                   ? "bg-primary text-primary-foreground shadow-2xs"
                   : "border border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -85,9 +85,9 @@ export function RoomFilterList({ initialRooms }: RoomFilterListProps) {
             <button
               type="button"
               onClick={() => setSelectedCategory("kontrakan")}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                 selectedCategory === "kontrakan"
-                  ? "bg-primary text-primary-foreground shadow-2xs"
+                  ? "cursor-pointer bg-primary text-primary-foreground shadow-2xs"
                   : "border border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
             >
@@ -96,7 +96,7 @@ export function RoomFilterList({ initialRooms }: RoomFilterListProps) {
           </div>
 
           {/* Status Dropdown */}
-          <div className="sm:col-span-3">
+          <div className="cursor-pointer sm:col-span-3">
             <label htmlFor="status-filter" className="sr-only">
               Filter Status
             </label>

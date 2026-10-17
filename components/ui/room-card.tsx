@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LuUser, LuBath, LuWind, LuArrowRight } from "react-icons/lu";
+import { LuUser, LuBath, LuArrowRight } from "react-icons/lu";
 import { FaWhatsapp } from "react-icons/fa6";
+import { IoCheckmarkOutline } from "react-icons/io5";
+import { AiOutlineClose } from "react-icons/ai";
 import type { RoomItem } from "@/content/kamar";
 import { Badge } from "@/components/ui/badge";
 import { buttonStyles } from "@/components/ui/button";
 import { createRoomSurveyWhatsAppLink } from "@/lib/links";
+import { getFacilityIcon } from "@/lib/facilities";
 
 export type RoomCardProps = {
   room: RoomItem;
@@ -14,10 +17,11 @@ export type RoomCardProps = {
 
 export function RoomCard({ room, className }: RoomCardProps) {
   const isAvailable = room.status === "tersedia";
+  const facility = room.fasilitas[1] || "Ventilasi";
 
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-lg border border-border bg-background transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md ${
+      className={`group flex flex-col overflow-hidden rounded-lg border border-border bg-background transition-all duration-300 ease-smooth hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-md ${
         className || ""
       }`}
     >
@@ -28,19 +32,20 @@ export function RoomCard({ room, className }: RoomCardProps) {
           alt={`Foto ${room.tipe} di GreenStay`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
         />
+
         {/* Availability Badge */}
         <div className="absolute top-3 right-3">
           <Badge
             variant={isAvailable ? "success" : "destructive"}
             className="shadow-xs"
           >
-            <span
-              className={`size-1.5 rounded-full ${
-                isAvailable ? "bg-white" : "bg-white"
-              }`}
-            />
+            {isAvailable ? (
+              <IoCheckmarkOutline className="size-3.5" />
+            ) : (
+              <AiOutlineClose className="size-3" />
+            )}
             <span>{room.statusLabel}</span>
           </Badge>
         </div>
@@ -65,6 +70,7 @@ export function RoomCard({ room, className }: RoomCardProps) {
                 {room.tipe}
               </Link>
             </h3>
+
             <p className="mt-0.5 text-xs text-muted-foreground">
               {room.ukuran}
             </p>
@@ -77,13 +83,17 @@ export function RoomCard({ room, className }: RoomCardProps) {
             <LuUser className="size-3.5 text-primary" />
             <span>{room.kapasitas}</span>
           </div>
+
           <div className="flex items-center gap-1.5">
             <LuBath className="size-3.5 text-primary" />
             <span>{room.kamarMandi}</span>
           </div>
+
           <div className="flex items-center gap-1.5">
-            <LuWind className="size-3.5 text-primary" />
-            <span>{room.fasilitas[1] || "Ventilasi"}</span>
+            {getFacilityIcon(facility, {
+              className: "size-3.5 text-primary",
+            })}
+            <span>{facility}</span>
           </div>
         </div>
 
@@ -93,6 +103,7 @@ export function RoomCard({ room, className }: RoomCardProps) {
             <span className="text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
               Harga Sewa
             </span>
+
             <div className="flex items-baseline gap-1">
               <span className="text-lg font-extrabold tracking-tight text-primary">
                 {room.hargaFormatted}
@@ -113,6 +124,7 @@ export function RoomCard({ room, className }: RoomCardProps) {
               <span>Detail</span>
               <LuArrowRight className="size-3.5" />
             </Link>
+
             {isAvailable ? (
               <a
                 href={createRoomSurveyWhatsAppLink(room.tipe)}

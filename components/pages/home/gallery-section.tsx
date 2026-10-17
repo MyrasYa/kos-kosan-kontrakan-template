@@ -14,7 +14,8 @@ const galleryItems = [
     src: "/images/room-deluxe-1.jpg",
     alt: "Kamar tidur deluxe dengan AC dan meja kerja",
     caption: "Kamar Deluxe AC",
-    className: "col-span-12 sm:col-span-4 lg:col-span-5 aspect-4/3",
+    className:
+      "col-span-12 sm:col-span-4 lg:col-span-5 aspect-16/10 sm:aspect-auto sm:h-full",
   },
   {
     src: "/images/kontrakan-1.jpg",

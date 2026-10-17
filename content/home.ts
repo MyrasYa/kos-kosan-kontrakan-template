@@ -5,11 +5,18 @@ export const home = {
     description:
       "Pilihan kamar kos dan rumah kontrakan dengan fasilitas lengkap, lingkungan tenang yang asri, serta lokasi strategis yang mudah dijangkau. Cocok untuk mahasiswa, pekerja, dan keluarga.",
     ctaWhatsApp: {
-      label: "Jadwalkan Survey via WhatsApp",
+      label: "Jadwalkan Survey",
     },
     ctaRooms: {
       label: "Lihat Pilihan Kamar",
       href: "/kamar",
+    },
+    rating: {
+      score: "4.8",
+      maxScore: "/5.0",
+      stars: 5,
+      label: "AVG Reviews",
+      sublabel: "Berdasarkan Pengalaman Nyata",
     },
     stats: [
       { label: "Keamanan", value: "24 Jam", detail: "CCTV & Gerbang Terkunci" },
@@ -94,6 +101,6 @@ export const home = {
     title: "Tertarik? Jadwalkan Survey Sekarang!",
     description:
       "Hubungi pengelola langsung melalui WhatsApp untuk memastikan ketersediaan unit dan menjadwalkan kunjungan langsung.",
-    buttonLabel: "Jadwalkan Survey via WhatsApp",
+    buttonLabel: "Jadwalkan Survey",
   },
 };

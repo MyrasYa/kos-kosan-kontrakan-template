@@ -38,7 +38,7 @@ export function FaqAccordion({ items, className }: FaqAccordionProps) {
                 aria-controls={panelId}
                 aria-expanded={isOpen}
                 onClick={() => toggle(index)}
-                className="flex w-full items-center justify-between gap-4 p-5 text-left text-base font-semibold text-foreground transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left text-base font-semibold text-foreground transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset"
               >
                 <span>{item.question}</span>
                 <LuChevronDown

@@ -48,6 +48,28 @@ export function MotionSection() {
               </div>
             </div>
           </div>
+          {motion.animations ? (
+            <div>
+              <h3 className="text-sm font-medium text-muted-foreground">
+                Animasi & Efek Gerak Khusus
+              </h3>
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                {motion.animations.map((item) => (
+                  <li
+                    key={item.name}
+                    className="rounded-lg border border-border p-4"
+                  >
+                    <p className="font-mono text-sm font-medium text-primary">
+                      .{item.name}
+                    </p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {item.usage}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       </Container>
     </Section>
